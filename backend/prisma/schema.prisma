@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  address      String?   @db.VarChar(400)
+  role         Role      @default(USER)
+  stores       Store[]   @relation("OwnerStores")
+  ratings      Rating[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Store {
+  id        String   @id @default(uuid())
+  name      String
+  email     String?
+  address   String?  @db.VarChar(400)
+  owner     User?    @relation("OwnerStores", fields: [ownerId], references: [id])
+  ownerId   String?
+  ratings   Rating[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Rating {
+  id        String   @id @default(uuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  store     Store    @relation(fields: [storeId], references: [id])
+  storeId   String
+  value     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, storeId])
+  @@index([storeId])
+}
+
+enum Role {
+  ADMIN
+  USER
+  STORE_OWNER
+}

@@ -1,0 +1,238 @@
+/* GLOBAL RESETS AND TYPOGRAPHY BASE */
+:root {
+  /* --- Color Palette (Dark Mode Base) --- */
+  --color-primary: #3498db; 
+  --color-secondary: #2ecc71; 
+  --color-text-base: #ecf0f1; 
+  --color-text-header: #000000; 
+  --color-background: #1c2833; 
+  --color-surface: #2c3e50; 
+  --color-border: #3f5466; 
+
+  /* --- Typography --- */
+  font-family: 'Inter', 'Segoe UI', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.6; 
+  font-weight: 400;
+  font-size: 16px; 
+
+  color-scheme: light dark;
+  color: var(--color-text-base);
+  background-color: var(--color-background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- ANIMATION KEYFRAMES --- */
+@keyframes fadeInSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes subtleMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- BODY AND LAYOUT --- */
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  min-width: 100vw;
+  min-height: 100vh;
+  padding: 2rem; 
+  box-sizing: border-box;
+  
+  /* Background Gradient Animation */
+  background: linear-gradient(-45deg, var(--color-background), #131a20, var(--color-surface));
+  background-size: 400% 400%;
+  animation: subtleMove 30s ease infinite; 
+}
+
+/* --- HEADINGS --- */
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem); 
+  line-height: 1.1;
+  font-weight: 700; 
+  letter-spacing: -0.03em; 
+  margin-bottom: 0.5em; 
+  color: var(--color-text-header); 
+}
+h2 {
+    font-size: 2em;
+    font-weight: 600;
+    margin-top: 1.5em;
+    color: var(--color-text-header); 
+}
+
+/* --- LINKS --- */
+a {
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none; 
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+a:hover {
+  color: var(--color-secondary); 
+  text-shadow: 0 0 5px rgba(52, 152, 219, 0.5); 
+}
+
+/* --- BUTTONS --- */
+button {
+  border-radius: 6px; 
+  border: 1px solid var(--color-border);
+  padding: 0.8em 1.5em; 
+  font-size: 1.05em;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: var(--color-surface);
+  color: var(--color-text-base);
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.1s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+  
+  /* Button Animation */
+  animation: fadeInSlideUp 0.6s ease-out forwards;
+  opacity: 0; 
+}
+button:hover {
+  background-color: var(--color-primary); 
+  border-color: var(--color-primary);
+  transform: translateY(-2px); 
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+button:active {
+  transform: translateY(0); 
+}
+button:focus-visible {
+  outline: 3px solid var(--color-secondary); 
+  outline-offset: 2px;
+}
+
+/* --- STRUCTURE & ALIGNMENT --- */
+
+.auth-container {
+    display: flex;
+    flex-direction: column; 
+    gap: 40px; 
+    padding: 40px;
+    background-color: var(--color-surface); 
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    max-width: 900px;
+    width: 100%;
+    
+    /* Animation: Fade in the entire container */
+    animation: fadeInSlideUp 0.8s ease-out;
+}
+
+@media (min-width: 768px) {
+    .auth-container {
+        flex-direction: row; 
+        align-items: flex-start; 
+        gap: 60px;
+    }
+    .auth-container::after {
+        content: '';
+        width: 1px;
+        background-color: var(--color-border);
+        min-height: 100%;
+    }
+}
+
+.auth-form-section {
+    flex: 1; 
+    min-width: 300px;
+}
+
+/* --- FORM ELEMENTS & STAGGERED ANIMATION --- */
+.form-group {
+    margin-bottom: 20px;
+    opacity: 0; 
+    animation: fadeInSlideUp 0.6s ease-out forwards;
+}
+
+/* Staggered animation delays for inputs */
+.auth-form-section:nth-child(1) .form-group:nth-child(1) { animation-delay: 0.2s; }
+.auth-form-section:nth-child(1) .form-group:nth-child(2) { animation-delay: 0.3s; }
+.auth-form-section:nth-child(2) .form-group:nth-child(1) { animation-delay: 0.4s; }
+.auth-form-section:nth-child(2) .form-group:nth-child(2) { animation-delay: 0.5s; }
+/* Apply a common final delay to the buttons */
+.auth-form-section button { animation-delay: 0.6s; }
+
+
+label {
+    display: block;
+    /* FIX APPLIED HERE: Reduced margin from 8px to 4px */
+    margin-bottom: 4px;
+    font-weight: 600;
+    color: var(--color-text-base);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background-color: #3e5060; 
+    color: var(--color-text-base);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box; 
+}
+
+input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.5); 
+    outline: none;
+}
+
+
+/* --- LIGHT MODE ADJUSTMENTS --- */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-text-base: #2c3e50; 
+    --color-text-header: #00050a; 
+    --color-background: #f7f9fb; 
+    --color-surface: #ffffff; 
+    --color-primary: #3498db; 
+    --color-secondary: #27ae60; 
+    --color-border: #bdc3c7; 
+  }
+  
+  h1, h2 {
+    color: var(--color-text-header); 
+  }
+  
+  a:hover {
+    color: var(--color-primary);
+    text-shadow: 0 0 5px rgba(52, 152, 219, 0.2); 
+  }
+
+  button {
+    background-color: var(--color-surface);
+    color: var(--color-text-base);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  button:hover {
+    background-color: var(--color-primary);
+    color: #ffffff; 
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  input[type="text"], input[type="email"], input[type="password"] {
+    background-color: #f0f3f5; 
+    color: var(--color-text-base);
+  }
+  .auth-container {
+    background-color: var(--color-surface);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+}
